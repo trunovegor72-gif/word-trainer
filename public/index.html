@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажёр слов</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .tab-btn {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .tab-btn.active {
+            border-bottom-color: #007bff;
+            color: #007bff;
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            padding: 20px 0;
+        }
+        
+        .tab-pane {
+            display: none;
+        }
+        
+        .tab-pane.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        button:hover {
+            background: #0056b3;
+        }
+        
+        .btn-success {
+            background: #28a745;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .word-card {
+            background: #f8f9fa;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+        }
+        
+        .word-card.learned {
+            border-left-color: #28a745;
+        }
+        
+        .word-actions {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .word-actions button {
+            flex: 1;
+            padding: 5px;
+            font-size: 14px;
+        }
+        
+        .question-card {
+            background: white;
+            padding: 30px;
+            border: 2px solid #007bff;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .question {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .feedback {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .progress {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: #007bff;
+            width: 0%;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Тренажёр слов</h1>
+        
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="training">Тренировка</button>
+            <button class="tab-btn" data-tab="words">Все слова</button>
+            <button class="tab-btn" data-tab="add">Добавить слово</button>
+        </div>
+        
+        <div class="tab-content">
+            <!-- Тренировка -->
+            <div id="training-tab" class="tab-pane active">
+                <div class="form-group">
+                    <label>Количество слов:</label>
+                    <select id="count-select">
+                        <option value="3">3</option>
+                        <option value="5" selected>5</option>
+                        <option value="10">10</option>
+                    </select>
+                    <button id="start-btn">Начать тренировку</button>
+                </div>
+                
+                <div id="training-area" class="hidden">
+                    <div class="progress">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    <div id="progress-text" style="text-align: center; margin-bottom: 10px;"></div>
+                    
+                    <div class="question-card">
+                        <div id="question-type"></div>
+                        <div class="question" id="question-text"></div>
+                        <input type="text" id="answer-input" placeholder="Ваш ответ...">
+                        <button id="check-btn" class="btn-success">Проверить</button>
+                    </div>
+                    
+                    <div id="feedback" class="feedback hidden"></div>
+                    <button id="next-btn" class="hidden">Следующее слово</button>
+                </div>
+            </div>
+            
+            <!-- Все слова -->
+            <div id="words-tab" class="tab-pane">
+                <div class="form-group">
+                    <label>Статус:</label>
+                    <select id="filter-select">
+                        <option value="">Все слова</option>
+                        <option value="false">Не изучено</option>
+                        <option value="true">Изучено</option>
+                    </select>
+                    <button id="refresh-btn">Обновить</button>
+                </div>
+                
+                <div id="words-list"></div>
+            </div>
+            
+            <!-- Добавить слово -->
+            <div id="add-tab" class="tab-pane">
+                <div class="form-group">
+                    <label>Английское слово:</label>
+                    <input type="text" id="english-input" placeholder="hello">
+                </div>
+                <div class="form-group">
+                    <label>Русский перевод:</label>
+                    <input type="text" id="russian-input" placeholder="привет">
+                </div>
+                <button id="add-btn">Добавить слово</button>
+                <div id="add-feedback" class="feedback hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

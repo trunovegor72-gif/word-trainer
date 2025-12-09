@@ -1,0 +1,12 @@
+{
+  "name": "word-trainer",
+  "version": "1.0.0",
+  "description": "Простой тренажёр слов на Express",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.1"
+  }
+}
