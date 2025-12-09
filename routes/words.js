@@ -1,7 +1,6 @@
 const express = require('express');
 const router = express.Router();
 
-// Хранилище слов в памяти
 let words = [
   { id: 1, english: "hello", russian: "привет", learned: false },
   { id: 2, english: "world", russian: "мир", learned: false },
@@ -12,7 +11,6 @@ let words = [
 router.get('/', (req, res) => {
   let result = [...words];
   
-  // Фильтрация по статусу изучения
   if (req.query.learned === 'true') {
     result = result.filter(word => word.learned);
   } else if (req.query.learned === 'false') {
@@ -27,7 +25,6 @@ router.get('/training', (req, res) => {
   const count = parseInt(req.query.count) || 5;
   const unlearnedWords = words.filter(word => !word.learned);
   
-  // Если мало невыученных слов, используем все
   const sourceWords = unlearnedWords.length >= count ? unlearnedWords : words;
   
   // Перемешиваем и выбираем
@@ -75,7 +72,6 @@ router.put('/:id', (req, res) => {
     return res.status(404).json({ error: 'Слово не найдено' });
   }
   
-  // Обновляем только разрешённые поля
   const allowedUpdates = ['english', 'russian', 'learned'];
   Object.keys(req.body).forEach(key => {
     if (allowedUpdates.includes(key)) {

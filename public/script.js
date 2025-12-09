@@ -74,13 +74,11 @@ class WordTrainer {
 
         const word = this.currentTraining[this.currentIndex];
         
-        // Обновляем прогресс
         const progress = (this.currentIndex / this.currentTraining.length) * 100;
         document.getElementById('progress-bar').style.width = `${progress}%`;
         document.getElementById('progress-text').textContent = 
             `Вопрос ${this.currentIndex + 1} из ${this.currentTraining.length}`;
 
-        // Показываем вопрос
         if (word.questionType === 'en-ru') {
             document.getElementById('question-type').textContent = 'Переведите на русский:';
             document.getElementById('question-text').textContent = word.english;
@@ -89,7 +87,6 @@ class WordTrainer {
             document.getElementById('question-text').textContent = word.russian;
         }
 
-        // Очищаем поле ввода
         document.getElementById('answer-input').value = '';
         document.getElementById('answer-input').focus();
         document.getElementById('feedback').classList.add('hidden');
@@ -225,8 +222,6 @@ class WordTrainer {
     }
 
     findWordById(id) {
-        // В реальном приложении нужно запросить с сервера
-        // Здесь упрощённая версия
         return null;
     }
 
@@ -242,7 +237,6 @@ class WordTrainer {
     }
 }
 
-// Инициализация при загрузке страницы
 document.addEventListener('DOMContentLoaded', () => {
     window.wordTrainer = new WordTrainer();
 });
